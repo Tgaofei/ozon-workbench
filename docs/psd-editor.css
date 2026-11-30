@@ -1,0 +1,390 @@
+#psd-editor {
+  --psd-ink: #211b16;
+  --psd-muted: #756b60;
+  --psd-line: #ebe5dc;
+  --psd-surface: #fffdfa;
+  --psd-accent: #b94822;
+  color: var(--psd-ink);
+  min-width: 0;
+}
+
+#psd-editor [hidden] {
+  display: none !important;
+}
+
+#psd-editor .psd-shell {
+  overflow: hidden;
+  border: 1px solid var(--psd-line);
+  border-radius: 20px;
+  background: var(--psd-surface);
+  box-shadow: 0 7px 27px #35211309;
+}
+
+#psd-editor .psd-toolbar {
+  display: flex;
+  min-height: 74px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--psd-line);
+}
+
+#psd-editor .psd-file-info {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+#psd-editor .psd-file-info strong {
+  overflow: hidden;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#psd-editor .psd-file-info span,
+#psd-editor .psd-sidebar-head span,
+#psd-editor .psd-muted {
+  color: var(--psd-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+#psd-editor .psd-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+#psd-editor button,
+#psd-editor select {
+  box-sizing: border-box;
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid #e7ded3;
+  border-radius: 8px;
+  background: #fffdfa;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#psd-editor button:hover:not(:disabled),
+#psd-editor select:hover:not(:disabled) {
+  border-color: #d6b8a5;
+  background: #fff5eb;
+}
+
+#psd-editor .psd-primary {
+  border-color: var(--psd-accent);
+  background: var(--psd-accent);
+  color: white;
+}
+
+#psd-editor .psd-primary:hover:not(:disabled) {
+  background: #a33d1b;
+  color: white;
+}
+
+#psd-editor button:disabled,
+#psd-editor select:disabled {
+  opacity: .43;
+  cursor: default;
+}
+
+#psd-editor :is(button, select, input, textarea, canvas):focus-visible {
+  outline: 2px solid #dc7854;
+  outline-offset: 2px;
+}
+
+#psd-editor .psd-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 255px;
+  min-height: 575px;
+}
+
+#psd-editor .psd-stage {
+  position: relative;
+  min-width: 0;
+  height: 575px;
+  overflow: auto;
+  background: #eeeae3;
+  background-image: radial-gradient(circle, #dfd7cd 1px, transparent 1px);
+  background-size: 17px 17px;
+}
+
+#psd-editor .psd-empty {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 24px;
+  text-align: center;
+}
+
+#psd-editor .psd-empty strong {
+  font-size: 17px;
+}
+
+#psd-editor .psd-empty p {
+  margin: 0 0 9px;
+  color: var(--psd-muted);
+  font-size: 13px;
+}
+
+#psd-editor .psd-empty-symbol {
+  position: relative;
+  width: 54px;
+  height: 49px;
+  margin-bottom: 10px;
+}
+
+#psd-editor .psd-empty-symbol i {
+  position: absolute;
+  left: 11px;
+  width: 32px;
+  height: 24px;
+  transform: rotate(-12deg);
+  border: 1px solid #d9a991;
+  border-radius: 5px;
+  background: #fff4e9;
+}
+
+#psd-editor .psd-empty-symbol i:nth-child(1) { top: 20px; }
+#psd-editor .psd-empty-symbol i:nth-child(2) { top: 12px; }
+#psd-editor .psd-empty-symbol i:nth-child(3) { top: 4px; background: #f9d7c5; }
+
+#psd-editor .psd-paint {
+  box-sizing: border-box;
+  display: grid;
+  width: max-content;
+  min-width: 100%;
+  min-height: 100%;
+  place-items: center;
+  padding: 19px;
+}
+
+#psd-editor .psd-canvas-wrap {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 26px #382c2533;
+}
+
+#psd-editor canvas {
+  display: block;
+  max-width: none;
+  background-color: white;
+  background-image: conic-gradient(#e8e4dd 25%, transparent 0 50%, #e8e4dd 0 75%, transparent 0);
+  background-size: 16px 16px;
+  cursor: grab;
+  touch-action: none;
+}
+
+#psd-editor .psd-selection {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid #c24d2b;
+  box-shadow: inset 0 0 0 1px #fff8;
+  pointer-events: none;
+}
+
+#psd-editor .psd-canvas-dragging {
+  cursor: grabbing;
+}
+
+#psd-editor .psd-sidebar {
+  overflow: hidden;
+  border-left: 1px solid var(--psd-line);
+}
+
+#psd-editor .psd-sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 15px 11px;
+  font-size: 13px;
+}
+
+#psd-editor .psd-layer-list {
+  min-height: 155px;
+  max-height: 324px;
+  overflow: auto;
+  padding: 0 7px 8px;
+}
+
+#psd-editor .psd-layer-list .psd-muted {
+  margin: 8px;
+}
+
+#psd-editor .psd-layer-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  padding-left: calc(4px + min(var(--psd-depth, 0), 4) * 10px);
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+
+#psd-editor .psd-layer-row:hover,
+#psd-editor .psd-layer-current {
+  background: #fff1e7;
+}
+
+#psd-editor .psd-layer-current {
+  border-color: #f2d4c1;
+}
+
+#psd-editor .psd-layer-hidden .psd-layer-select {
+  opacity: .55;
+}
+
+#psd-editor .psd-layer-expand,
+#psd-editor .psd-layer-select,
+#psd-editor .psd-layer-eye {
+  min-height: 30px;
+  border: 0;
+  padding: 3px;
+  background: transparent;
+}
+
+#psd-editor .psd-layer-expand { flex: 0 0 17px; font-size: 16px; }
+#psd-editor .psd-layer-eye { flex: 0 0 27px; color: #7a6b5e; }
+#psd-editor .psd-layer-eye svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#psd-editor .psd-layer-select {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+}
+
+#psd-editor .psd-layer-select span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#psd-editor .psd-layer-type {
+  display: inline-grid;
+  width: 20px;
+  height: 19px;
+  flex: 0 0 20px;
+  place-items: center;
+  border-radius: 4px;
+  background: #f5ede2;
+  color: #83523b;
+  font: 600 11px "Segoe UI", sans-serif;
+}
+
+#psd-editor .psd-inspector {
+  display: grid;
+  gap: 8px;
+  border-top: 1px solid var(--psd-line);
+  padding: 13px 14px;
+}
+
+#psd-editor .psd-inspector h3,
+#psd-editor .psd-inspector p {
+  margin: 0;
+}
+
+#psd-editor .psd-inspector h3 { font-size: 13px; }
+#psd-editor .psd-inspector-name {
+  color: var(--psd-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+#psd-editor .psd-coordinate-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#psd-editor .psd-coordinate-row label {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 5px;
+  color: var(--psd-muted);
+  font-size: 11px;
+}
+
+#psd-editor :is(.psd-coordinate-row input, .psd-text-field textarea) {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid #e7ded3;
+  border-radius: 7px;
+  padding: 6px;
+  background: #fffdfa;
+  color: var(--psd-ink);
+  font: inherit;
+  font-size: 12px;
+}
+
+#psd-editor .psd-text-field {
+  display: grid;
+  gap: 5px;
+  color: var(--psd-muted);
+  font-size: 11px;
+}
+
+#psd-editor .psd-text-field textarea {
+  resize: vertical;
+}
+
+#psd-editor .psd-apply-text { justify-self: start; }
+#psd-editor .psd-foot {
+  min-height: 40px;
+  padding: 10px 15px;
+  border-top: 1px solid var(--psd-line);
+  color: var(--psd-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+#psd-editor .psd-foot[data-tone="error"] { color: #a12621; }
+#psd-editor .psd-foot[data-tone="notice"] { color: #795016; }
+#psd-editor .psd-foot[data-tone="success"] { color: #2c673c; }
+
+#psd-editor .psd-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 840px) {
+  #psd-editor .psd-toolbar { align-items: flex-start; flex-direction: column; }
+  #psd-editor .psd-workspace { grid-template-columns: minmax(0, 1fr) 218px; }
+}
+
+@media (max-width: 610px) {
+  #psd-editor .psd-workspace { grid-template-columns: minmax(0, 1fr); }
+  #psd-editor .psd-stage { height: 400px; }
+  #psd-editor .psd-sidebar { border-top: 1px solid var(--psd-line); border-left: 0; }
+  #psd-editor .psd-layer-list { min-height: 78px; max-height: 195px; }
+  #psd-editor .psd-toolbar { padding: 12px; }
+}

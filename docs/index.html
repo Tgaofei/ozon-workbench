@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在浏览器编辑可移动图层的 PSD，或下载 Windows 工作台，从 1688 链接制作 Ozon 俄罗斯站上架素材。">
+  <meta name="color-scheme" content="light">
+  <title>Ozon 素材工作台</title>
+  <link rel="stylesheet" href="./psd-editor.css">
+  <link rel="stylesheet" href="./landing.css">
+  <script src="./ag-psd.js" defer></script>
+  <script src="./psd-editor.js" defer></script>
+  <script src="./landing.js" defer></script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="page-width header-content">
+      <a class="brand" href="#top" aria-label="Ozon 素材工作台首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Ozon 素材工作台</span>
+      </a>
+      <nav aria-label="工作台导航">
+        <a href="#editor">PSD 编辑</a>
+        <a href="#windows">Windows 下载</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-width">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">编辑商品图，<br>准备 Ozon 上架素材</h1>
+        <p>在浏览器移动和编辑 PSD 图层。从 1688 链接制作整套商品图和俄语文案，可下载 Windows 工作台。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#editor">打开 PSD 编辑器 <span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="./ozon-workbench-windows.zip" download>下载 Windows 工作台</a>
+        </div>
+      </div>
+      <div class="layer-demo" aria-hidden="true">
+        <div class="demo-grid"></div>
+        <div class="demo-folio">
+          <div class="demo-sheet demo-base"></div>
+          <div class="demo-sheet demo-object"><i></i><i></i></div>
+          <div class="demo-sheet demo-headline"><i></i><i></i><i></i></div>
+        </div>
+        <div class="demo-legend">
+          <span><i></i>标题</span>
+          <span><i></i>商品</span>
+          <span><i></i>背景</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="editor" class="editor-section" aria-labelledby="editor-title">
+      <div class="section-title">
+        <div>
+          <h2 id="editor-title">PSD 图层编辑器</h2>
+          <p>选择分层 PSD，可移动图层、切换显隐、修改简单的原生文字图层，再导出 PSD。</p>
+        </div>
+        <span class="privacy"><i aria-hidden="true"></i>本机文件在浏览器内处理</span>
+      </div>
+      <div id="psd-editor">
+        <noscript><p class="notice">请在浏览器中启用 JavaScript 以打开 PSD。</p></noscript>
+      </div>
+    </section>
+
+    <section id="windows" class="download-section" aria-labelledby="windows-title">
+      <div class="download-copy">
+        <h2 id="windows-title">1688 → Ozon 工作台</h2>
+        <p>输入商品链接和 SKU，为每个规格生成独立的商品文件夹，集中管理 8 张 3:4 商品图、富内容、俄语标题与简介、关键词、主题标签和分层 PSD。</p>
+        <a class="button button-primary" href="./ozon-workbench-windows.zip" download>下载 Windows ZIP <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="download-steps">
+        <h3>使用步骤</h3>
+        <ol>
+          <li>电脑安装 Python 3，下载并解压 ZIP。</li>
+          <li>双击 <code>启动Ozon工作台.cmd</code>。</li>
+          <li>用自己的 1688 授权读取商品资料，并使用自己已登录的 Codex 生成新素材。</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <footer class="page-width site-footer"><a href="#top">返回顶部 <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>
